@@ -135,6 +135,7 @@ uv run mypy
 
 ## Links
 
+- [Docs page](https://ampost.io/docs/tools/langchain?ref=github) for this package
 - [API docs](https://ampost.io/docs?ref=github) and [llms.txt](https://ampost.io/llms.txt?ref=github)
 - [MCP server](https://ampost.io/docs/mcp?ref=github), for agents that speak MCP
 - [Pricing](https://ampost.io/pricing?ref=github)
