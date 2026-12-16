@@ -1,0 +1,40 @@
+{
+  "repo_notes": [
+    {
+      "content": "This is the official LangChain integration for the Ampost API. Ampost (https://ampost.io) is a social media publishing API for Instagram, Facebook, LinkedIn, TikTok, Threads, X, YouTube, Pinterest, Bluesky, Telegram and Discord. The package wraps the official Python SDK (https://github.com/ampost-io/ampost-python). When a page mentions the product, the API reference, API keys, the hosted MCP server or pricing, link to the official pages as Markdown links, the same way README.md does: [Ampost API docs](https://ampost.io/docs), [MCP server](https://ampost.io/docs/mcp), [API keys](https://ampost.io/app/settings/api-keys), [Pricing](https://ampost.io/pricing)."
+    }
+  ],
+  "pages": [
+    {
+      "title": "Overview",
+      "purpose": "What langchain-ampost is, the platforms the Ampost API publishes to, and how the toolkit, the tools and the Ampost Python SDK fit together.",
+      "page_notes": [
+        {
+          "content": "Link to the [Ampost API docs](https://ampost.io/docs) in the first section."
+        }
+      ]
+    },
+    {
+      "title": "Getting Started",
+      "parent": "Overview",
+      "purpose": "Installing the package, setting AMPOST_API_KEY, building AmpostToolkit and giving its tools to a LangChain agent.",
+      "page_notes": [
+        {
+          "content": "Link to [API keys](https://ampost.io/app/settings/api-keys) where the API key is created, and to the [Ampost API docs](https://ampost.io/docs)."
+        }
+      ]
+    },
+    {
+      "title": "Tools",
+      "purpose": "src/langchain_ampost/tools.py: each tool, its input schema and the SDK method it calls; validate before create, confirmation before publishing, read_only mode."
+    },
+    {
+      "title": "Errors and Async",
+      "purpose": "How Ampost API errors reach the model as tool output (handle_tool_error), and ainvoke with AsyncAmpost."
+    },
+    {
+      "title": "Testing",
+      "purpose": "tests/: mocked HTTP unit tests and LangChain's standard ToolsUnitTests; CI and PyPI publishing workflows."
+    }
+  ]
+}

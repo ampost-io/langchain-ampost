@@ -1,0 +1,61 @@
+[project]
+name = "langchain-ampost"
+version = "0.1.0"
+description = "LangChain tools for Ampost: let an agent validate, publish, schedule and track posts on Instagram, Facebook, Threads, TikTok, X, YouTube, Pinterest, Bluesky, Telegram and Discord"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Ampost" }]
+requires-python = ">=3.10"
+dependencies = ["langchain-core>=0.3.0,<2", "ampost>=0.3.0,<1", "pydantic>=2.7,<3"]
+keywords = ["langchain", "ampost", "social media", "agents", "tools", "scheduling", "instagram", "tiktok", "threads", "bluesky"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://ampost.io?ref=pypi"
+Documentation = "https://ampost.io/docs?ref=pypi"
+Repository = "https://github.com/ampost-io/langchain-ampost"
+Issues = "https://github.com/ampost-io/langchain-ampost/issues"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "langchain-tests>=0.3.0", "mypy>=1.10", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/langchain_ampost"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/langchain_ampost", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "T201"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+# langchain-tests ships no type hints for every version in the supported range.
+module = ["langchain_tests.*"]
+ignore_missing_imports = true

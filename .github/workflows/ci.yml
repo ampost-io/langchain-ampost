@@ -1,0 +1,40 @@
+# CI for this repo once it lives at github.com/ampost-io/langchain-ampost. While the code is in the Ampost
+# app repo (public-repos/langchain-ampost), the root workflow .github/workflows/public-repos.yml runs instead.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync --locked
+      - run: uv run pytest
+      - run: uv run ruff check . && uv run ruff format --check .
+      - run: uv run mypy
+
+  lowest:
+    name: Lowest supported langchain-core (0.3.0)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.10"
+      # langchain-tests needs langchain-core 0.3.15+, so the standard tests are left out here.
+      - run: uv venv && uv pip install "langchain-core==0.3.0" "ampost==0.3.0" "pydantic==2.7.4" -e . pytest pytest-asyncio
+      - run: .venv/bin/python -m pytest --ignore tests/test_standard.py

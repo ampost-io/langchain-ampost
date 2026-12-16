@@ -1,0 +1,55 @@
+# Publishes to PyPI with trusted publishing when a v<version> tag is pushed. The ampost repo's mirror
+# (scripts/mirror-public-repos.sh) pushes that tag when pyproject.toml gets a new version. Run it by
+# hand on a tag to retry.
+#
+# Off until the repository variable PYPI_PUBLISH_ENABLED is "true". Add this workflow as a trusted
+# publisher of the "langchain-ampost" project on PyPI first (owner ampost-io, repo langchain-ampost,
+# workflow publish.yml, environment "pypi"); PyPI accepts that before the project exists ("pending publisher").
+name: Publish to PyPI
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: vars.PYPI_PUBLISH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - name: The tag matches pyproject.toml
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml | head -1)
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match pyproject.toml version $version"
+            exit 1
+          fi
+      - run: uv sync --locked
+      - run: uv run pytest && uv run ruff check . && uv run mypy
+      - run: uv build
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          skip-existing: true
+
+  # A GitHub Release for every version tag, so the repo shows its versions (GitHub SEO/GEO). Runs even
+  # while publishing is off; the notes are GitHub's generated list of changes since the last tag.
+  github-release:
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes --verify-tag
