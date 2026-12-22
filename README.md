@@ -3,8 +3,8 @@
 [![PyPI](https://img.shields.io/pypi/v/langchain-ampost)](https://pypi.org/project/langchain-ampost/)
 
 LangChain tools for [Ampost](https://ampost.io?ref=github), the social media publishing API: give an
-agent tools to check, publish, schedule and track posts on Instagram, Facebook, Threads, TikTok, X,
-YouTube, Pinterest, Bluesky, Telegram and Discord (LinkedIn is coming soon).
+agent tools to check, publish, schedule and track posts on Instagram, Facebook, LinkedIn, Threads, TikTok, X,
+YouTube, Pinterest, Bluesky, Telegram and Discord.
 
 - `AmpostToolkit` with nine tools, built on the official [`ampost`](https://pypi.org/project/ampost/) Python SDK
 - A `read_only` mode for agents that must not post
