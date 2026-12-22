@@ -1,6 +1,6 @@
 [project]
 name = "langchain-ampost"
-version = "0.1.1"
+version = "0.1.2"
 description = "LangChain tools for Ampost: let an agent validate, publish, schedule and track posts on Instagram, Facebook, LinkedIn, Threads, TikTok, X, YouTube, Pinterest, Bluesky, Telegram and Discord"
 readme = "README.md"
 license = "MIT"
