@@ -8,7 +8,7 @@ license-files = ["LICENSE"]
 authors = [{ name = "Ampost" }]
 requires-python = ">=3.10"
 dependencies = ["langchain-core>=0.3.0,<2", "ampost>=0.3.0,<1", "pydantic>=2.7,<3"]
-keywords = ["langchain", "ampost", "social media", "agents", "tools", "scheduling", "instagram", "tiktok", "threads", "bluesky"]
+keywords = ["langchain", "ampost", "social media", "agents", "tools", "scheduling", "instagram", "linkedin", "tiktok", "threads", "bluesky"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
