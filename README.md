@@ -139,6 +139,7 @@ uv run mypy
 - [API docs](https://ampost.io/docs?ref=github) and [llms.txt](https://ampost.io/llms.txt?ref=github)
 - [MCP server](https://ampost.io/docs/mcp?ref=github), for agents that speak MCP
 - [Pricing](https://ampost.io/pricing?ref=github)
+- [Facts](https://ampost.io/facts?ref=github): prices, limits and supported networks
 - [Python SDK](https://github.com/ampost-io/ampost-python) this package is built on
 
 ## License
